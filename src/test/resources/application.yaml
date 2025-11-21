@@ -1,0 +1,43 @@
+server:
+  servlet:
+    context-path: /api
+spring:
+#  profiles:
+#    active: test
+  application:
+    name: clientes
+  # Database
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  datasource:
+    url: jdbc:postgresql://localhost:5431/clientes_db?socketTimeout=30
+    username: postgres
+    password: secret
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      connection-timeout: 20000
+      minimum-idle: 2
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      leak-detection-threshold: 10000
+  # Migrations
+  flyway:
+    enabled: false
+    baseline-version: 1
+    schemas: public
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    sql-migration-prefix: V
+    sql-migration-suffixes: .sql
+  jackson:
+    date-format: yyyy-MM-dd'T'HH:mm:ssXXX
+    deserialization:
+      fail-on-unknown-properties: false
+    mapper:
+      accept-case-insensitive-enums: true
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC

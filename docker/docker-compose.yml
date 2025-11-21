@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres
+    container_name: postgres
+    environment:
+      POSTGRES_DB: clientes_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5431:5432"
+    volumes:
+      - db:/var/lib/postgresql/data # Persist data in a named volume
+    restart: always # Ensure the container restarts automatically if it stops
+
+volumes:
+  db:
